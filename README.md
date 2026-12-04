@@ -8,10 +8,10 @@ Bitácora técnica y documentación paso a paso sobre la resolución de wargames
 
 ## 📊 Progreso de Wargames
 
-| Plataforma | Wargame | Enfoque Principal | Progreso | Documentación |
+| Plataforma | Documentación | Enfoque Principal | Progreso | Wargame |
 | :--- | :--- | :--- | :--- | :--- |
-| **OverTheWire** | **[Leviathan](https://overthewire.org/wargames/leviathan/)** | Abuso de binarios SUID, `ltrace`, *symlinks*, inyección de comandos | **Completado (7/7)** | [`overthewire/leviathan/`](./overthewire/leviathan/leviathan_writeup.md) |
-| **OverTheWire** | **Bandit** | Fundamentos Linux, SSH, permisos, scripting en Bash | En transcripción | `—` |
+| **OverTheWire** | **[Leviathan](./OverTheWire/Leviathan/leviathan_writeup.md)** | Abuso de binarios SUID, `ltrace`, *symlinks*, inyección de comandos | **Completado (7/7)** | **[`Leviathan`](https://overthewire.org/wargames/leviathan/)** |
+| **OverTheWire** | **[Bandit](./OverTheWire/Bandit/bandit_writeup.md)** | Fundamentos Linux, SSH, permisos, scripting en Bash | **Completo (33/33)** | **[`Bandit`](https://overthewire.org/wargames/bandit/)** |
 | **OverTheWire** | **Natas** | Seguridad web, HTTP, PHP, inyección SQL/XSS | Próximamente | `—` |
 
 ---
