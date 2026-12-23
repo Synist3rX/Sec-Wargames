@@ -11,7 +11,7 @@
 * [Nivel 10 → 11](#bandit-nivel-10--11) | [Nivel 11 → 12](#bandit-nivel-11--12) | [Nivel 12 → 13](#bandit-nivel-12--13) | [Nivel 13 → 14](#bandit-nivel-13--14) | [Nivel 14 → 15](#bandit-nivel-14--15)
 * [Nivel 15 → 16](#bandit-nivel-15--16) | [Nivel 16 → 17](#bandit-nivel-16--17) | [Nivel 17 → 18](#bandit-nivel-17--18) | [Nivel 18 → 19](#bandit-nivel-18--19) | [Nivel 19 → 20](#bandit-nivel-19--20)
 * [Nivel 20 → 21](#bandit-nivel-20--21) | [Nivel 21 → 22](#bandit-nivel-21--22) | [Nivel 22 → 23](#bandit-nivel-22--23) | [Nivel 23 → 24](#bandit-nivel-23--24) | [Nivel 24 → 25](#bandit-nivel-24--25)
-* [Nivel 25 → 26](#bandit-nivel-25--26) | [Nivel 26 → 27](#bandit-nivel-26--27) | [Nivel 27 → 28](#bandit-nivel-27--28) | [Nivel 28 → 29](#bandit-nivel-28--29) | [Nivel 29 → 30](#bandit-nivel-29--30)
+* [Nivel 25 → 26 → 27](#bandit-nivel-25--26--27) | [Nivel 27 → 28](#bandit-nivel-27--28) | [Nivel 28 → 29](#bandit-nivel-28--29) | [Nivel 29 → 30](#bandit-nivel-29--30)
 * [Nivel 30 → 31](#bandit-nivel-30--31) | [Nivel 31 → 32](#bandit-nivel-31--32) | [Nivel 32 → 33](#bandit-nivel-32--33) | [Nivel 33 → 34](#bandit-nivel-33--34)
 
 ---
@@ -43,8 +43,7 @@
 * [Bandit Nivel 22 → 23](#bandit-nivel-22--23)
 * [Bandit Nivel 23 → 24](#bandit-nivel-23--24)
 * [Bandit Nivel 24 → 25](#bandit-nivel-24--25)
-* [Bandit Nivel 25 → 26](#bandit-nivel-25--26)
-* [Bandit Nivel 26 → 27](#bandit-nivel-26--27)
+* [Bandit Nivel 25 → 26 → 27](#bandit-nivel-25--26--27)
 * [Bandit Nivel 27 → 28](#bandit-nivel-27--28)
 * [Bandit Nivel 28 → 29](#bandit-nivel-28--29)
 * [Bandit Nivel 29 → 30](#bandit-nivel-29--30)
@@ -1102,12 +1101,39 @@ Enviar todas las parejas `<password_bandit24> <PIN>` dentro del mismo flujo de e
 
 ---
 
-## Bandit Nivel 26 → 27
+## Bandit Nivel 25 → 26 → 27
 
 > **Objetivo del nivel:** ¡Buen trabajo al conseguir una *shell*! Ahora date prisa y obtén la contraseña de `bandit27`.
 > **Comandos sugeridos:** `ls`
 
-### 1. Diagnóstico del cierre inmediato y escape de `more` a `vi`
+### 1. Extracción de clave privada `bandit26.sshkey`
+Al conectarnos a `bandit25` encontraremos una clave privada SSH de `bandit26`:
+
+```bash
+bandit25@bandit:~$ ls -la
+total 40
+drwxr-xr-x   2 root     root     4096 Oct 25 13:37 .
+drwxr-xr-x 150 root     root     4096 Oct 25 13:40 ..
+-rw-r-----   1 bandit25 bandit25   33 Oct 25 13:37 .bandit24.password
+-rw-r-----   1 bandit25 bandit25  151 Oct 25 13:37 .banner
+-rw-r--r--   1 root     root      220 Feb 13  2026 .bash_logout
+-rw-r--r--   1 root     root     3851 Oct 25 13:21 .bashrc
+-rw-r-----   1 bandit25 bandit25   66 Oct 25 13:37 .flag
+-rw-r-----   1 bandit25 bandit25    4 Oct 25 13:37 .pin
+-rw-r--r--   1 root     root      807 Feb 13  2026 .profile
+-r--------   1 bandit25 bandit25 2602 Oct 25 13:37 bandit26.sshkey
+bandit25@bandit:~$ cat bandit26.sshkey 
+-----BEGIN OPENSSH PRIVATE KEY-----
+********
+-----END OPENSSH PRIVATE KEY-----
+bandit25@bandit:~$ exit
+logout
+Connection to bandit.labs.overthewire.org closed.
+```
+
+Guardamos el contenido de `bandit26.sshkey ` en un archivo en local y nos conectamos a `bandit26`.
+
+### 2. Diagnóstico del cierre inmediato y escape de `more` a `vi`
 Al conectarnos como `bandit26` usando `bandit26.key`, la sesión se cierra de inmediato porque el *shell* asignado a `bandit26` no es `/bin/bash`, sino un comando que muestra el *banner* y termina al llegar al final si cabe completo en la terminal:
 
 ```bash
@@ -1124,7 +1150,7 @@ Al reducir el alto de la ventana de terminal para que quepan solo un par de lín
 4. Presionamos `Esc`, luego `:` y ejecutamos `:shell` para abrir una *shell* interactiva de `bandit26`.
 5. Al terminar, cerramos las *shells* abiertas con `exit` y, una vez de vuelta en `vi`, salimos forzando el cierre sin guardar con `:q!`.
 
-### 2. Reconocimiento y explotación del binario *setuid* `bandit27-do`
+### 3. Reconocimiento y explotación del binario *setuid* `bandit27-do`
 Una vez dentro de la *shell* como `bandit26`, listamos el directorio *home* con `ls -la` y encontramos el binario *setuid* `bandit27-do` (`14880` bytes), propiedad de `bandit27` y del grupo `bandit26` (`-rwsr-x---`). Ejecutamos `./bandit27-do bash -p` para obtener una *shell* con el *effective user ID* de `bandit27` sin procesar archivos de inicio, y leemos `/etc/bandit_pass/bandit27`:
 
 ```bash
@@ -1147,7 +1173,7 @@ bash-5.3$ cat /etc/bandit_pass/bandit27
 ********
 ```
 
-### 3. Acceso al siguiente nivel
+### 4. Acceso al siguiente nivel
 * **Contraseña `bandit27`:** `********`
 * **Conexión:** `ssh bandit27@bandit.labs.overthewire.org -p 2220`
 
